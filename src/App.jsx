@@ -4,16 +4,88 @@ import PetunjukModal from './components/PetunjukModal';
 import ResetProgressModal from './components/ResetProgressModal';
 import TeacherRecapModal from './components/TeacherRecapModal';
 import TopBar from './components/TopBar';
+import BerandaPage from './pages/BerandaPage';
+import TujuanPage from './pages/TujuanPage';
 import { KKTP_THRESHOLD } from './data/assessment';
 import { installGlobalAudioUnlock, setSoundEnabled, sfx } from './lib/sound';
 import { hasStudentProgress, loadState, resetAllProgress, saveState } from './lib/storage';
 import { stopSpeech } from './lib/tts';
 
-const BerandaPage = lazy(() => import('./pages/BerandaPage'));
-const TujuanPage = lazy(() => import('./pages/TujuanPage'));
-const MateriPage = lazy(() => import('./pages/MateriPage'));
-const SimulasiPage = lazy(() => import('./pages/SimulasiPage'));
-const KuisPage = lazy(() => import('./pages/KuisPage'));
+function lazyWithRetry(importer) {
+  return lazy(async () => {
+    try {
+      const mod = await importer();
+      try {
+        window.sessionStorage.removeItem('mpi_chunk_reload_once');
+      } catch {
+        // Ignore
+      }
+      return mod;
+    } catch (err) {
+      try {
+        const key = 'mpi_chunk_reload_once';
+        if (!window.sessionStorage.getItem(key)) {
+          window.sessionStorage.setItem(key, '1');
+          window.location.reload();
+          return new Promise(() => {});
+        }
+      } catch {
+        // Ignore
+      }
+      throw err;
+    }
+  });
+}
+
+const MateriPage = lazyWithRetry(() => import('./pages/MateriPage'));
+const SimulasiPage = lazyWithRetry(() => import('./pages/SimulasiPage'));
+const KuisPage = lazyWithRetry(() => import('./pages/KuisPage'));
+
+class MpiErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, message: '' };
+  }
+
+  static getDerivedStateFromError(error) {
+    return {
+      hasError: true,
+      message: error?.message || 'Terjadi kendala saat menampilkan halaman.',
+    };
+  }
+
+  render() {
+    if (!this.state.hasError) return this.props.children;
+    return (
+      <div className="card tone-rose" style={{ maxWidth: '38rem', margin: '1.5rem auto', textAlign: 'center' }}>
+        <span className="badge rose">Pemulihan Tampilan</span>
+        <h2 style={{ margin: '0.5rem 0 0.3rem' }}>Halaman Perlu Dimuat Ulang</h2>
+        <p style={{ margin: '0 0 1rem', fontSize: '0.88rem', color: 'var(--muted)' }}>
+          {this.state.message}
+        </p>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="btn primary"
+            onClick={() => window.location.reload()}
+          >
+            Muat Ulang Halaman
+          </button>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              this.setState({ hasError: false, message: '' });
+              this.props.onRecoverHome?.();
+            }}
+          >
+            Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+    );
+  }
+}
 
 function celebrate() {
   try {
@@ -128,6 +200,11 @@ export default function App() {
   const handleSelectTab = (tabId) => {
     stopSpeech();
     setActiveTab(tabId);
+    try {
+      window.scrollTo?.({ top: 0, behavior: 'auto' });
+    } catch {
+      // Ignore
+    }
   };
 
   const handleToggleSound = () => {
@@ -343,6 +420,11 @@ export default function App() {
     setActiveQuizMode('instant');
     setSessionNonce((n) => n + 1);
     setResetNotice(true);
+    try {
+      window.scrollTo?.({ top: 0, behavior: 'auto' });
+    } catch {
+      // Ignore
+    }
   }, []);
 
   return (
@@ -360,6 +442,7 @@ export default function App() {
       />
 
       <main className="mpi-main" key={sessionNonce}>
+        <MpiErrorBoundary onRecoverHome={() => setActiveTab('beranda')}>
         <Suspense fallback={<div className="card">Memuat modul interaktif...</div>}>
           {activeTab === 'beranda' && (
             <BerandaPage
@@ -422,6 +505,7 @@ export default function App() {
             />
           )}
         </Suspense>
+        </MpiErrorBoundary>
       </main>
 
       <PetunjukModal open={guideOpen} onClose={() => setGuideOpen(false)} />

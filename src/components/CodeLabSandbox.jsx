@@ -367,8 +367,12 @@ export default function CodeLabSandbox({
     return () => {
       disposed = true;
       ro.disconnect();
-      ws.removeChangeListener(listener);
-      ws.dispose();
+      try {
+        ws.removeChangeListener(listener);
+        ws.dispose();
+      } catch {
+        // Ignore Blockly dispose issues during reset/unmount
+      }
       wsRef.current = null;
     };
   }, [preset, serializedOverride]);
@@ -426,11 +430,16 @@ export default function CodeLabSandbox({
   const handleReset = () => {
     if (!wsRef.current || !preset) return;
     sfx.click();
-    wsRef.current.highlightBlock?.(null);
-    onClearCustomState?.();
-    wsRef.current.clear();
-    Blockly.serialization.workspaces.load(preset.state, wsRef.current);
-    fitBlocklyWorkspace(wsRef.current, hostRef.current);
+    try {
+      registerMpiBlocks();
+      wsRef.current.highlightBlock?.(null);
+      onClearCustomState?.();
+      wsRef.current.clear();
+      Blockly.serialization.workspaces.load(preset.state, wsRef.current);
+      fitBlocklyWorkspace(wsRef.current, hostRef.current);
+    } catch {
+      // Fallback: force safe re-init if Blockly internal state was mid-edit
+    }
     setRunResult(null);
     setStepIndex(-1);
     setTracePicks({});

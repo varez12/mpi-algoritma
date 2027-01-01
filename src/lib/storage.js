@@ -39,25 +39,36 @@ const DEFAULT_STATE = {
   soundEnabled: true,
 };
 
+function cloneValue(val) {
+  if (typeof structuredClone === 'function') {
+    try {
+      return structuredClone(val);
+    } catch {
+      // Fallback below
+    }
+  }
+  return JSON.parse(JSON.stringify(val));
+}
+
 export function loadState() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_STATE);
+    if (!raw) return cloneValue(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
     return {
-      ...structuredClone(DEFAULT_STATE),
+      ...cloneValue(DEFAULT_STATE),
       ...parsed,
       evalAnswers: {
-        ...structuredClone(DEFAULT_STATE.evalAnswers),
+        ...cloneValue(DEFAULT_STATE.evalAnswers),
         ...(parsed?.evalAnswers || {}),
       },
       quizProgress: {
-        ...structuredClone(DEFAULT_QUIZ_PROGRESS),
+        ...cloneValue(DEFAULT_QUIZ_PROGRESS),
         ...(parsed?.quizProgress || {}),
       },
     };
   } catch {
-    return structuredClone(DEFAULT_STATE);
+    return cloneValue(DEFAULT_STATE);
   }
 }
 
@@ -106,7 +117,7 @@ export function resetAllProgress(preserveSoundEnabled = true) {
   } catch {
     // Ignore
   }
-  const fresh = structuredClone(DEFAULT_STATE);
+  const fresh = cloneValue(DEFAULT_STATE);
   fresh.soundEnabled = Boolean(preserveSoundEnabled);
   return fresh;
 }
