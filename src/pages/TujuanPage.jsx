@@ -58,15 +58,14 @@ export default function TujuanPage({ onGoToMateri }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
       <header className="m1-section-head">
-        <span className="badge">
-          <Target size={13} />
-          <span>Peta Skill Bab Ini</span>
-        </span>
-        <h2>Skill Apa yang Bakal Kamu Kuasai?</h2>
-        <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem' }}>
-          Empat kemampuan inti dari bikin animasi &amp; game blok sampai paham cara komputer berpikir dengan angka biner.
-        </p>
-        <div className="m1-accent-line" />
+        <div className="m1-head-main">
+          <span className="badge">
+            <Target size={13} />
+            <span>Peta Skill Bab Ini</span>
+          </span>
+          <h2>Skill Apa yang Bakal Kamu Kuasai?</h2>
+        </div>
+        <p>Target animasi blok, logika kode &amp; sistem bilangan.</p>
       </header>
 
       <section className="m1-tujuan-grid" aria-label="Empat tujuan pembelajaran utama">

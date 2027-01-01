@@ -1199,10 +1199,12 @@ function BongkarGuided({ modId, onExplored, onOpenSimulation }) {
       <div className="card tone-cyan tone-accent-left" style={{ borderLeftColor: 'var(--cyan)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.7rem' }}>
           <span className="badge cyan">Cara Kerja Blok &amp; Kode</span>
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+          <div className="seg-bar" role="tablist" aria-label="Pilih cara belajar blok">
             <button
               type="button"
-              className={`btn btn-compact ${mode === 'guided' ? 'primary' : ''}`}
+              role="tab"
+              aria-selected={mode === 'guided'}
+              className={`seg-btn ${mode === 'guided' ? 'active' : ''}`}
               onClick={() => {
                 sfx.click();
                 setMode('guided');
@@ -1213,7 +1215,9 @@ function BongkarGuided({ modId, onExplored, onOpenSimulation }) {
             </button>
             <button
               type="button"
-              className={`btn btn-compact ${mode === 'explore' ? 'primary' : ''}`}
+              role="tab"
+              aria-selected={mode === 'explore'}
+              className={`seg-btn ${mode === 'explore' ? 'active' : ''}`}
               onClick={() => {
                 sfx.click();
                 setMode('explore');

@@ -149,8 +149,25 @@ export default function MateriPage({
   const hasDeepRef = String(state.deepReflections?.[activeModule] || '').trim().length > 0;
 
   return (
-    <div className="m1-materi-shell">
-      <aside className="mod-sidebar" aria-label="Pilih topik materi">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
+      <header className="m1-section-head">
+        <span className="badge">
+          <BookOpen size={13} />
+          <span>Konsep Inti &amp; Bedah Blok</span>
+        </span>
+        <h2>Materi Terbimbing 1–6 &amp; Rangkuman</h2>
+        <p>
+          Pahami konsep lewat masalah nyata, bedah blok langkah demi langkah, lalu uji perbaikannya.
+        </p>
+        <div className="m1-accent-line" />
+      </header>
+
+      <div className="m1-materi-shell">
+        <aside className="mod-sidebar" aria-label="Pilih topik materi">
+          <div className="ms-sidebar-head">
+            <span>Pilih Topik</span>
+            <small>{MODULES.length} + Rangkuman</small>
+          </div>
         {MODULES.map((m) => {
           const done = Boolean(state.completedModules?.[m.id]);
           return (
@@ -191,8 +208,8 @@ export default function MateriPage({
 
       <div className="mod-content">
         {!isSummary && (
-          <div className={`card tone-${modMeta.tone || 'indigo'}`} style={{ borderTop: `4px solid ${modMeta.color}`, paddingBottom: '0.95rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div className={`card content-head-card tone-${modMeta.tone || 'indigo'}`} style={{ borderTop: `4px solid ${modMeta.color}` }}>
+            <div className="content-head-meta">
               <span className={`badge ${modMeta.tone === 'emerald' ? 'ok' : modMeta.tone === 'amber' ? 'warn' : modMeta.tone === 'indigo' ? '' : (modMeta.tone || '')}`.trim()}>
                 Materi {modMeta.num}/{MODULES.length} · {modMeta.badge}
               </span>
@@ -203,8 +220,8 @@ export default function MateriPage({
                 </span>
               )}
             </div>
-            <h2 style={{ margin: '0.35rem 0 0.15rem' }}>{modMeta.title}</h2>
-            <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.86rem' }}>{modMeta.desc}</p>
+            <h2 className="content-head-title">{modMeta.title}</h2>
+            <p className="content-head-desc">{modMeta.desc}</p>
           </div>
         )}
 
@@ -492,6 +509,7 @@ export default function MateriPage({
             </div>
           </>
         )}
+        </div>
       </div>
     </div>
   );

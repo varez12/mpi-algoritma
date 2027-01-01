@@ -93,10 +93,13 @@ export default function TantanganPage({ state, onFinishChallenge }) {
   if (!mode) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
-        <section className="card tone-amber tone-accent-left" style={{ borderLeftColor: 'var(--warn)' }}>
-          <span className="badge warn">Latihan Refleks Tanpa Batas</span>
-          <h2 style={{ margin: '0.4rem 0 0.25rem' }}>Tantangan Cepat Algoritma &amp; Sistem Bilangan</h2>
-          <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.9rem' }}>
+        <section className="card content-head-card tone-amber" style={{ borderTop: '4px solid var(--warn)' }}>
+          <div className="content-head-meta">
+            <span className="badge warn">Latihan Refleks Tanpa Batas</span>
+            <span className="badge">6 Topik Acak Dinamis</span>
+          </div>
+          <h2 className="content-head-title">Tantangan Cepat Algoritma &amp; Sistem Bilangan</h2>
+          <p className="content-head-desc">
             Soal dibangkitkan secara acak setiap sesi: konversi Desimal–Biner–Heksadesimal, operator
             modulus, konversi suhu, kategori blok Scratch, hingga prediksi output blok logika.
           </p>

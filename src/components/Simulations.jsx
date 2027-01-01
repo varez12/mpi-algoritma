@@ -1196,10 +1196,12 @@ export function ConverterStepLab({ onOpenSandbox }) {
           </h4>
         </div>
         <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+          <div className="seg-bar" role="tablist" aria-label="Arah konversi bilangan">
             <button
               type="button"
-              className={`btn btn-compact ${direction === 'toBase' ? 'primary' : ''}`}
+              role="tab"
+              aria-selected={direction === 'toBase'}
+              className={`seg-btn ${direction === 'toBase' ? 'active' : ''}`}
               onClick={() => {
                 sfx.click();
                 setDirection('toBase');
@@ -1209,7 +1211,9 @@ export function ConverterStepLab({ onOpenSandbox }) {
             </button>
             <button
               type="button"
-              className={`btn btn-compact ${direction === 'toDec' ? 'primary' : ''}`}
+              role="tab"
+              aria-selected={direction === 'toDec'}
+              className={`seg-btn ${direction === 'toDec' ? 'active' : ''}`}
               onClick={() => {
                 sfx.click();
                 setDirection('toDec');
@@ -1229,13 +1233,13 @@ export function ConverterStepLab({ onOpenSandbox }) {
       {direction === 'toBase' ? (
         <div className="sim-lab-split">
           <div>
-            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.65rem' }}>
+            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '0.65rem' }}>
+              <span className="sim-preset-label">Contoh:</span>
               {[8, 13, 25, 45, 255].map((n) => (
                 <button
                   key={n}
                   type="button"
-                  className={`btn ${safeVal === n ? 'primary' : ''}`}
-                  style={{ minHeight: '2.15rem', padding: '0.22rem 0.65rem', fontSize: '0.78rem' }}
+                  className={`sim-preset-chip ${safeVal === n ? 'active' : ''}`}
                   onClick={() => {
                     sfx.click();
                     setDecimal(n);
@@ -1264,7 +1268,7 @@ export function ConverterStepLab({ onOpenSandbox }) {
               </label>
               <div>
                 <div style={{ fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.35rem' }}>Pilih Basis Target</div>
-                <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                <div className="seg-bar" role="tablist" aria-label="Pilih basis target konversi">
                   {[
                     { b: 2, label: 'Biner (2)' },
                     { b: 8, label: 'Oktal (8)' },
@@ -1273,7 +1277,9 @@ export function ConverterStepLab({ onOpenSandbox }) {
                     <button
                       key={item.b}
                       type="button"
-                      className={`btn ${base === item.b ? 'primary' : ''}`}
+                      role="tab"
+                      aria-selected={base === item.b}
+                      className={`seg-btn ${base === item.b ? 'active' : ''}`}
                       onClick={() => {
                         sfx.click();
                         setBase(item.b);
@@ -1384,7 +1390,7 @@ console.log(hasil); // "${resultStr}"`}
       ) : (
         <div className="sim-lab-split">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+            <div className="seg-bar" role="tablist" aria-label="Pilih basis asal konversi">
               {[
                 { b: 2, label: 'Biner (Basis 2)' },
                 { b: 8, label: 'Oktal (Basis 8)' },
@@ -1393,7 +1399,9 @@ console.log(hasil); // "${resultStr}"`}
                 <button
                   key={item.b}
                   type="button"
-                  className={`btn ${revBase === item.b ? 'primary' : ''}`}
+                  role="tab"
+                  aria-selected={revBase === item.b}
+                  className={`seg-btn ${revBase === item.b ? 'active' : ''}`}
                   onClick={() => {
                     sfx.click();
                     setRevBase(item.b);
@@ -1406,7 +1414,8 @@ console.log(hasil); // "${resultStr}"`}
               ))}
             </div>
 
-            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', alignItems: 'center' }}>
+              <span className="sim-preset-label">Contoh:</span>
               {(REV_PRESETS[revBase] || []).map((presetStr) => (
                 <button
                   key={presetStr}

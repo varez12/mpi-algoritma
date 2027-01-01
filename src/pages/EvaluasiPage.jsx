@@ -138,12 +138,15 @@ export default function EvaluasiPage({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
-      <section className="card tone-violet" style={{ borderTop: '4px solid #7c3aed' }}>
+      <section className="card content-head-card tone-violet" style={{ borderTop: '4px solid #7c3aed' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.8rem' }}>
-          <div>
-            <span className="badge violet">Asesmen Akhir KKTP {KKTP_THRESHOLD}</span>
-            <h2 style={{ margin: '0.4rem 0 0.25rem' }}>Uji Kompetensi Algoritma &amp; Pemrograman</h2>
-            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--muted)' }}>
+          <div style={{ flex: '1 1 20rem', minWidth: 0 }}>
+            <div className="content-head-meta" style={{ justifyContent: 'flex-start' }}>
+              <span className="badge violet">Asesmen Akhir · KKTP {KKTP_THRESHOLD}</span>
+              <span className="badge">55 Soal (A–E)</span>
+            </div>
+            <h2 className="content-head-title">Uji Kompetensi Algoritma &amp; Pemrograman</h2>
+            <p className="content-head-desc">
               Kerjakan seluruh bagian A–E. Bagian A–D dinilai otomatis (dan diverifikasi server jika
               dibuka via PHP XAMPP), sedangkan Bagian E dilengkapi rubrik serta koreksi guru sebelum cetak PDF.
             </p>

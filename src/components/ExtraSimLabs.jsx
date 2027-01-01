@@ -48,10 +48,12 @@ export function NumericModLab({ onOpenSandbox }) {
               : 'Lab Pembagi Kelompok & Sisa Bagi (Mod)'}
           </h4>
         </div>
-        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+        <div className="seg-bar" role="tablist" aria-label="Pilih mode lab numerik">
           <button
             type="button"
-            className={`btn btn-compact ${subMode === 'avg' ? 'primary' : ''}`}
+            role="tab"
+            aria-selected={subMode === 'avg'}
+            className={`seg-btn ${subMode === 'avg' ? 'active' : ''}`}
             onClick={() => {
               sfx.click();
               setSubMode('avg');
@@ -62,7 +64,9 @@ export function NumericModLab({ onOpenSandbox }) {
           </button>
           <button
             type="button"
-            className={`btn btn-compact ${subMode === 'mod' ? 'primary' : ''}`}
+            role="tab"
+            aria-selected={subMode === 'mod'}
+            className={`seg-btn ${subMode === 'mod' ? 'active' : ''}`}
             onClick={() => {
               sfx.click();
               setSubMode('mod');
@@ -288,10 +292,12 @@ export function ModularLab({ onOpenSandbox }) {
               : 'Mesin Prosedur cetakSapaan(nama) · Aksi Tanpa Return'}
           </h4>
         </div>
-        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+        <div className="seg-bar" role="tablist" aria-label="Pilih mesin fungsi atau prosedur">
           <button
             type="button"
-            className={`btn btn-compact ${kind === 'func' ? 'primary' : ''}`}
+            role="tab"
+            aria-selected={kind === 'func'}
+            className={`seg-btn ${kind === 'func' ? 'active' : ''}`}
             onClick={() => {
               sfx.click();
               setKind('func');
@@ -301,7 +307,9 @@ export function ModularLab({ onOpenSandbox }) {
           </button>
           <button
             type="button"
-            className={`btn btn-compact ${kind === 'proc' ? 'primary' : ''}`}
+            role="tab"
+            aria-selected={kind === 'proc'}
+            className={`seg-btn ${kind === 'proc' ? 'active' : ''}`}
             onClick={() => {
               sfx.click();
               setKind('proc');

@@ -106,7 +106,7 @@ export default function TopBar({
           </div>
           <button
             type="button"
-            className="btn icon"
+            className="btn icon tb-guide-btn"
             onClick={() => {
               sfx.click();
               onOpenGuide?.();
@@ -127,7 +127,7 @@ export default function TopBar({
           </button>
           <button
             type="button"
-            className="btn icon"
+            className="btn icon tb-fs-btn"
             onClick={toggleFullscreen}
             aria-label={isFs ? 'Keluar layar penuh' : 'Mode layar penuh'}
             title="Layar Penuh IFP"

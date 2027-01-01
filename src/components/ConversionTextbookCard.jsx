@@ -162,12 +162,12 @@ export default function ConversionTextbookCard() {
             <span>Materi Cara Hitung Manual (Dasar Konversi)</span>
           </span>
         </div>
-        <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }} role="tablist" aria-label="Pilih metode konversi manual">
+        <div className="seg-bar" role="tablist" aria-label="Pilih metode konversi manual">
           <button
             type="button"
             role="tab"
             aria-selected={tab === 'toBase'}
-            className={`btn btn-compact ${tab === 'toBase' ? 'primary' : ''}`}
+            className={`seg-btn ${tab === 'toBase' ? 'active' : ''}`}
             onClick={() => {
               sfx.click();
               setTab('toBase');
@@ -180,7 +180,7 @@ export default function ConversionTextbookCard() {
             type="button"
             role="tab"
             aria-selected={tab === 'toDec'}
-            className={`btn btn-compact ${tab === 'toDec' ? 'primary' : ''}`}
+            className={`seg-btn ${tab === 'toDec' ? 'active' : ''}`}
             onClick={() => {
               sfx.click();
               setTab('toDec');
@@ -193,7 +193,7 @@ export default function ConversionTextbookCard() {
             type="button"
             role="tab"
             aria-selected={tab === 'ref'}
-            className={`btn btn-compact ${tab === 'ref' ? 'primary' : ''}`}
+            className={`seg-btn ${tab === 'ref' ? 'active' : ''}`}
             onClick={() => {
               sfx.click();
               setTab('ref');

@@ -160,22 +160,25 @@ export default function SimulasiPage({
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <header className="sim-page-compact">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
-          <span className="badge cyan">
-            <Cpu size={13} />
-            <span>Lab Praktek &amp; Drag-and-Drop</span>
-          </span>
-          <h2 style={{ margin: 0, fontSize: '1.22rem' }}>Simulasi Live &amp; Editor Susun Blok</h2>
-        </div>
-        <p style={{ margin: '0.2rem 0 0', color: 'var(--muted)', fontSize: '0.86rem' }}>
-          Beda dengan tab Materi (memahami konsep terbimbing): di Simulasi ini kamu mengendalikan langsung panggung/lab interaktif serta merakit dan mengubah blok kode bebas (drag &amp; drop).
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
+      <header className="m1-section-head">
+        <span className="badge cyan">
+          <Cpu size={13} />
+          <span>Lab Praktek &amp; Drag-and-Drop</span>
+        </span>
+        <h2>Simulasi Live &amp; Editor Susun Blok</h2>
+        <p>
+          Kendalikan panggung &amp; simulator interaktif langsung, lalu modifikasi blok kode secara bebas.
         </p>
+        <div className="m1-accent-line" />
       </header>
 
       <div className="m1-materi-shell">
         <aside className="mod-sidebar" aria-label="Pilih materi simulasi">
+          <div className="ms-sidebar-head">
+            <span>Daftar Simulasi</span>
+            <small>{SIM_TOPICS.length} Topik</small>
+          </div>
           {SIM_TOPICS.map((t) => {
             const isActive = currentTopic.id === t.id;
             return (
@@ -196,23 +199,21 @@ export default function SimulasiPage({
         </aside>
 
         <div className="mod-content">
-          <div className={`card sim-topic-head compact tone-${currentTopic.tone || 'indigo'}`} style={{ borderTop: `4px solid ${currentTopic.color}` }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <span
-                  className={`badge ${currentTopic.tone === 'emerald' ? 'ok' : currentTopic.tone === 'amber' ? 'warn' : currentTopic.tone === 'indigo' ? '' : (currentTopic.tone || '')}`.trim()}
-                >
-                  Simulasi Topik {currentTopic.num}
-                </span>
-                <h3 style={{ margin: 0, fontSize: '1.08rem' }}>{currentTopic.title}</h3>
-              </div>
-              <span style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>
+          <div className={`card content-head-card tone-${currentTopic.tone || 'indigo'}`} style={{ borderTop: `4px solid ${currentTopic.color}` }}>
+            <div className="content-head-meta">
+              <span
+                className={`badge ${currentTopic.tone === 'emerald' ? 'ok' : currentTopic.tone === 'amber' ? 'warn' : currentTopic.tone === 'indigo' ? '' : (currentTopic.tone || '')}`.trim()}
+              >
+                Simulasi Topik {currentTopic.num} · Live Lab
+              </span>
+              <span className="badge">
                 {currentTopic.modes.length > 1
                   ? `${currentTopic.modes.length} mode berurutan`
                   : `${currentTopic.presets.length} contoh terstruktur`}
               </span>
             </div>
-            <p style={{ margin: '0.25rem 0 0', fontSize: '0.84rem', color: 'var(--muted)' }}>{currentTopic.desc}</p>
+            <h2 className="content-head-title">{currentTopic.title}</h2>
+            <p className="content-head-desc">{currentTopic.desc}</p>
 
             {currentTopic.modes.length > 1 && (
               <div className="sim-mode-bar" role="tablist" aria-label="Mode laboratorium topik ini">

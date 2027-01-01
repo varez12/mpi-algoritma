@@ -93,11 +93,20 @@ export default function RangkumanPage({ state, onSaveReflection }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
-      <section className="card tone-indigo tone-accent-left" style={{ borderLeftColor: 'var(--accent)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.65rem' }}>
-          <Sparkles size={20} color="var(--accent)" />
-          <h2 style={{ margin: 0 }}>Rekap Pembelajaran Mendalam &amp; Jebakan Konsep</h2>
+      <section className="card content-head-card tone-indigo" style={{ borderTop: '4px solid var(--accent)' }}>
+        <div className="content-head-meta">
+          <span className="badge">
+            <Sparkles size={13} />
+            <span>Ringkasan Akhir · Peta Konsep</span>
+          </span>
+          <span className="badge ok">
+            {filledReflections}/{REFLECTION_PROMPTS.length} Refleksi Terisi
+          </span>
         </div>
+        <h2 className="content-head-title">Rangkuman, Glosarium &amp; Rekap Pembelajaran</h2>
+        <p className="content-head-desc" style={{ marginBottom: '0.8rem' }}>
+          Pantau capaian eksplorasi blokmu, peta konsep, kamus istilah penting, serta catatan refleksi diri.
+        </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(11.5rem, 1fr))', gap: '0.65rem', marginBottom: trapList.length ? '0.85rem' : 0 }}>
           <div className="tone-indigo" style={{ padding: '0.78rem', borderRadius: '13px' }}>
             <div style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>Eksplorasi Layar &amp; Blok</div>
