@@ -1,0 +1,4 @@
+# Abaikan backend PHP lokal XAMPP saat deploy ke Vercel (mencegah error fungsi serverless /api)
+api/
+index.php
+push-github.bat

@@ -1,0 +1,19 @@
+# Dependencies & Build Output (dibuat ulang otomatis via npm install && npm run build)
+node_modules/
+dist/
+public/blockly-media/
+
+# Database & log lokal XAMPP
+api/data/*.sqlite
+api/data/*.sqlite-wal
+api/data/*.sqlite-shm
+*.log
+
+# Environment, Editor, OS & skrip lokal
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+push-github.bat
