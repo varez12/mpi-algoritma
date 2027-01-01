@@ -577,40 +577,28 @@ pre,
 
 /* ==================== M1 TUJUAN 2x2 ==================== */
 .m1-section-head {
+  text-align: center;
   width: 100%;
-  margin: 0 0 0.15rem;
-  padding: 0.62rem 1.05rem;
-  border-radius: 15px;
+  margin: 0 0 0.25rem;
+  padding: 0.92rem 1.25rem 0.95rem;
+  border-radius: 18px;
   border: 1.5px solid #cddaf6;
   background: linear-gradient(150deg, #fafcff 0%, #f1f5ff 58%, #ecfeff 100%);
-  box-shadow: 0 6px 16px -12px rgba(79, 70, 229, 0.14);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-  text-align: left;
-}
-
-.m1-head-main {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  min-width: 0;
+  box-shadow: 0 8px 20px -12px rgba(79, 70, 229, 0.14), 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .m1-section-head h2 {
-  margin: 0;
-  font-size: clamp(1.08rem, 1.45vw, 1.32rem);
-  line-height: 1.22;
+  margin: 0.34rem 0 0.28rem;
+  font-size: clamp(1.3rem, 2vw, 1.78rem);
+  line-height: 1.2;
 }
 
 .m1-section-head p {
-  margin: 0;
+  margin: 0 auto;
+  max-width: 48rem;
   color: var(--muted);
-  font-size: 0.81rem;
-  line-height: 1.4;
+  font-size: 0.88rem;
+  line-height: 1.48;
 }
 
 .content-head-card {
@@ -683,13 +671,9 @@ pre,
 /* ==================== M1 MATERI MASTER-DETAIL (1/3 : 2/3) ==================== */
 .m1-materi-shell {
   display: grid;
-  grid-template-columns: minmax(15.5rem, 17.2rem) minmax(0, 1fr);
-  gap: 1.05rem;
+  grid-template-columns: minmax(16.5rem, 1fr) minmax(0, 2.3fr);
+  gap: 1.25rem;
   align-items: start;
-}
-
-.ms-mobile-trigger {
-  display: none;
 }
 
 .mod-sidebar {
@@ -697,11 +681,11 @@ pre,
   top: 4.9rem;
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
+  gap: 0.38rem;
   background: linear-gradient(165deg, #fcfdff 0%, #f2f6ff 100%);
   border: 1.5px solid #cedaf5;
-  border-radius: 16px;
-  padding: 0.55rem;
+  border-radius: 18px;
+  padding: 0.65rem;
   box-shadow: 0 10px 24px -12px rgba(79, 70, 229, 0.18);
 }
 
@@ -710,13 +694,13 @@ pre,
   align-items: center;
   justify-content: space-between;
   gap: 0.45rem;
-  padding: 0.14rem 0.35rem 0.4rem;
+  padding: 0.18rem 0.38rem 0.46rem;
   border-bottom: 1.5px solid #dbe5fa;
-  margin-bottom: 0.08rem;
+  margin-bottom: 0.12rem;
 }
 
 .ms-sidebar-head span {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -724,26 +708,26 @@ pre,
 }
 
 .ms-sidebar-head small {
-  font-size: 0.69rem;
+  font-size: 0.71rem;
   font-weight: 700;
   color: #4f46e5;
   background: #eef2ff;
   border: 1px solid #c7d2fe;
-  padding: 0.08rem 0.44rem;
+  padding: 0.1rem 0.46rem;
   border-radius: 999px;
 }
 
 .ms-item {
   width: 100%;
-  min-height: 2.65rem;
-  padding: 0.42rem 0.6rem;
-  border-radius: 11px;
+  min-height: 3.1rem;
+  padding: 0.56rem 0.72rem;
+  border-radius: 12px;
   border: 1.5px solid transparent;
   background: transparent;
   text-align: left;
   display: flex;
-  align-items: center;
-  gap: 0.55rem;
+  align-items: flex-start;
+  gap: 0.62rem;
   cursor: pointer;
   transition: all 0.14s ease;
 }
@@ -761,16 +745,17 @@ pre,
 }
 
 .ms-num {
-  width: 1.72rem;
-  height: 1.72rem;
-  border-radius: 8px;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 9px;
   background: #ffffff;
   border: 1.5px solid #cfdcf6;
   font-weight: 700;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  margin-top: 0.05rem;
 }
 
 .ms-item.active .ms-num {
@@ -783,18 +768,18 @@ pre,
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.06rem;
+  gap: 0.12rem;
 }
 
 .ms-meta b {
-  font-size: 0.82rem;
-  line-height: 1.22;
+  font-size: 0.85rem;
+  line-height: 1.25;
   white-space: normal;
 }
 
 .ms-meta small {
-  font-size: 0.69rem;
-  line-height: 1.24;
+  font-size: 0.72rem;
+  line-height: 1.32;
   color: var(--muted);
   white-space: normal;
 }
@@ -1824,11 +1809,10 @@ table.mpi-tbl {
     position: static;
   }
   .mpi-main {
-    padding: 0.85rem 0.85rem 2.2rem;
+    padding: 0.9rem 0.85rem 2.2rem;
   }
   .m1-section-head {
-    padding: 0.58rem 0.8rem;
-    gap: 0.28rem;
+    padding: 0.78rem 0.9rem 0.85rem;
   }
   .tb-nav {
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1842,55 +1826,8 @@ table.mpi-tbl {
     min-height: 2.95rem;
     border-radius: 12px;
   }
-  .ms-mobile-trigger {
-    width: 100%;
-    min-height: 2.9rem;
-    padding: 0.5rem 0.78rem;
-    border-radius: 14px;
-    background: var(--t-btn-primary, linear-gradient(145deg, #eef2ff 0%, #e4e9ff 100%));
-    border: 1.5px solid var(--t-border-hover, #a5b4fc);
-    color: var(--t-ink-strong, #312e81);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.55rem;
-    cursor: pointer;
-    box-shadow: inset 4px 0 0 var(--t-solid, var(--accent)), 0 4px 12px -6px var(--t-ring, rgba(79, 70, 229, 0.2));
-  }
-  .ms-mobile-trigger-left {
-    display: flex;
-    align-items: center;
-    gap: 0.52rem;
-    min-width: 0;
-  }
-  .ms-mobile-trigger-left .ms-num {
-    background: var(--t-solid, var(--accent));
-    color: #ffffff;
-    border-color: var(--t-solid, var(--accent));
-  }
-  .ms-mobile-trigger-title {
-    font-size: 0.83rem;
-    font-weight: 700;
-    text-align: left;
-    line-height: 1.2;
-  }
-  .ms-mobile-trigger-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.22rem;
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding: 0.2rem 0.52rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.86);
-    border: 1px solid var(--t-border, #c7d2fe);
-    flex-shrink: 0;
-  }
   .mod-sidebar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .mod-sidebar:not(.is-open) {
-    display: none;
   }
   .mod-sidebar .ms-item {
     align-items: center;

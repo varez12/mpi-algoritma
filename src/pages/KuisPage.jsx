@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Award, ChevronDown, ChevronUp, ClipboardCheck, RotateCcw, ShieldAlert, Trophy, Zap } from 'lucide-react';
+import React from 'react';
+import { Award, ClipboardCheck, RotateCcw, ShieldAlert, Trophy, Zap } from 'lucide-react';
 import BlocklySnap from '../components/BlocklySnap';
 import EvaluasiPage from './EvaluasiPage';
 import TantanganPage from './TantanganPage';
@@ -47,9 +47,6 @@ export default function KuisPage({
   onTrapEncounter,
 }) {
   const qp = state.quizProgress || { idx: 0, picked: null, score: 0, correctCount: 0, done: false };
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const activeModeObj = QUIZ_MODES.find((m) => m.id === activeMode) || QUIZ_MODES[0];
-  const ActiveModeIcon = activeModeObj.Icon;
   const idx = Math.min(QUIZ_10_QUESTIONS.length - 1, Math.max(0, qp.idx || 0));
   const picked = qp.picked ?? null;
   const score = qp.score || 0;
@@ -98,79 +95,56 @@ export default function KuisPage({
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <header className="m1-section-head no-print">
-        <div className="m1-head-main">
-          <span className="badge">
-            <Award size={13} />
-            <span>Asesmen &amp; Evaluasi</span>
-          </span>
-          <h2>Kuis Latihan, Tantangan &amp; Evaluasi</h2>
-        </div>
-        <p>Latihan instan, tantangan cepat &amp; asesmen PDF.</p>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+      <header className="m1-section-head no-print" style={{ marginBottom: '0.2rem' }}>
+        <span className="badge">
+          <Award size={13} />
+          <span>Asesmen &amp; Evaluasi Kompetensi</span>
+        </span>
+        <h2>Kuis Latihan, Tantangan &amp; Evaluasi</h2>
+        <p>
+          Pilih mode latihan instan, tantangan cepat, atau evaluasi lengkap siap cetak PDF.
+        </p>
+        <div className="m1-accent-line" />
       </header>
 
       <div className="m1-materi-shell">
-        <div className="no-print" style={{ minWidth: 0 }}>
-          <button
-            type="button"
-            className={`ms-mobile-trigger tone-${activeModeObj.tone || 'indigo'}`}
-            aria-expanded={mobileMenuOpen}
-            onClick={() => {
-              sfx.click();
-              setMobileMenuOpen((v) => !v);
-            }}
-          >
-            <span className="ms-mobile-trigger-left">
-              <span className="ms-num" aria-hidden="true">
-                <ActiveModeIcon size={14} />
-              </span>
-              <span className="ms-mobile-trigger-title">{activeModeObj.label}</span>
-            </span>
-            <span className="ms-mobile-trigger-action">
-              <span>{mobileMenuOpen ? 'Tutup' : 'Ganti Mode'}</span>
-              {mobileMenuOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-            </span>
-          </button>
-
-          <aside className={`mod-sidebar ${mobileMenuOpen ? 'is-open' : ''}`} aria-label="Pilih mode asesmen">
-            <div className="ms-sidebar-head">
-              <span>Mode Asesmen</span>
-              <small>{QUIZ_MODES.length} Mode</small>
-            </div>
-            {QUIZ_MODES.map(({ id, tone, label, sub, Icon }) => {
-              let statusSub = sub;
-              if (id === 'instant' && state.bestQuizScore > 0) {
-                statusSub = `Rekor: ${state.bestQuizScore}/100`;
-              } else if (id === 'tantangan') {
-                const bestChallenge = Math.max(state.bestQuickScore || 0, state.bestSprintScore || 0);
-                if (bestChallenge > 0) statusSub = `Rekor: ${bestChallenge} pts`;
-              } else if (id === 'evaluasi' && state.evalSubmitted && state.evalScore !== null) {
-                statusSub = `Skor: ${state.evalScore}/100`;
-              }
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  className={`ms-item ${activeMode === id ? `active tone-${tone}` : ''}`}
-                  onClick={() => {
-                    sfx.click();
-                    setMobileMenuOpen(false);
-                    onSelectMode(id);
-                  }}
-                >
-                  <span className="ms-num" aria-hidden="true">
-                    <Icon size={15} />
-                  </span>
-                  <span className="ms-meta">
-                    <b>{label}</b>
-                    <small>{statusSub}</small>
-                  </span>
-                </button>
-              );
-            })}
-          </aside>
-        </div>
+        <aside className="mod-sidebar no-print" aria-label="Pilih mode asesmen">
+          <div className="ms-sidebar-head">
+            <span>Mode Asesmen</span>
+            <small>{QUIZ_MODES.length} Mode</small>
+          </div>
+          {QUIZ_MODES.map(({ id, tone, label, sub, Icon }) => {
+            let statusSub = sub;
+            if (id === 'instant' && state.bestQuizScore > 0) {
+              statusSub = `Rekor terbaik: ${state.bestQuizScore}/100`;
+            } else if (id === 'tantangan') {
+              const bestChallenge = Math.max(state.bestQuickScore || 0, state.bestSprintScore || 0);
+              if (bestChallenge > 0) statusSub = `Rekor terbaik: ${bestChallenge} pts`;
+            } else if (id === 'evaluasi' && state.evalSubmitted && state.evalScore !== null) {
+              statusSub = `Skor objektif: ${state.evalScore}/100`;
+            }
+            return (
+              <button
+                key={id}
+                type="button"
+                className={`ms-item ${activeMode === id ? `active tone-${tone}` : ''}`}
+                onClick={() => {
+                  sfx.click();
+                  onSelectMode(id);
+                }}
+              >
+                <span className="ms-num" aria-hidden="true">
+                  <Icon size={15} />
+                </span>
+                <span className="ms-meta">
+                  <b>{label}</b>
+                  <small>{statusSub}</small>
+                </span>
+              </button>
+            );
+          })}
+        </aside>
 
         <div className="mod-content">
           {/* ==================== MODE 1: KUIS LATIHAN 10 SOAL (PERSISTEN) ==================== */}
